@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System - API Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+        }
+        .endpoint {
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .get { background-color: #27ae60; color: white; }
+        .post { background-color: #e74c3c; color: white; }
+        .put { background-color: #f39c12; color: white; }
+        .patch { background-color: #9b59b6; color: white; }
+        .delete { background-color: #e67e22; color: white; }
+        .curl {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .auth-note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .public-note {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .response-example {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .base-url {
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Product Management System API</h1>
+        <p style="text-align: center; color: #7f8c8d; font-style: italic;">Complete cURL Commands Reference</p>
+
+        <div class="base-url">
+            <strong>Base URL:</strong> http://localhost:3000/api
+        </div>
+
+        <h2>🔐 Authentication Routes</h2>
+        <p>Authentication endpoints for user registration, login, and profile management.</p>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Register User</h3>
+            <p><strong>Endpoint:</strong> /api/auth/register</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "password123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "role": "user"
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Login User</h3>
+            <p><strong>Endpoint:</strong> /api/auth/login</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "password123"
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get Profile</h3>
+            <p><strong>Endpoint:</strong> /api/auth/profile</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/auth/profile \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Update Profile</h3>
+            <p><strong>Endpoint:</strong> /api/auth/profile</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X PUT http://localhost:3000/api/auth/profile \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Updated Name",
+    "lastName": "Updated Last Name"
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Change Password</h3>
+            <p><strong>Endpoint:</strong> /api/auth/change-password</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X PUT http://localhost:3000/api/auth/change-password \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "currentPassword": "oldpassword123",
+    "newPassword": "newpassword123"
+  }'</div>
+        </div>
+
+        <h2>👥 User Management Routes</h2>
+        <p>User management endpoints for admin operations.</p>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get All Users</h3>
+            <p><strong>Endpoint:</strong> /api/users</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/users?page=1&limit=10&search=john&role=user&isActive=true" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get User by ID</h3>
+            <p><strong>Endpoint:</strong> /api/users/:id</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/users/USER_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Create User</h3>
+            <p><strong>Endpoint:</strong> /api/users</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/users \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "newuser@example.com",
+    "password": "password123",
+    "firstName": "New",
+    "lastName": "User",
+    "role": "user"
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Update User</h3>
+            <p><strong>Endpoint:</strong> /api/users/:id</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X PUT http://localhost:3000/api/users/USER_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Updated",
+    "lastName": "Name",
+    "role": "admin",
+    "isActive": true
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method delete">DELETE</span> Delete User</h3>
+            <p><strong>Endpoint:</strong> /api/users/:id</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X DELETE http://localhost:3000/api/users/USER_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method patch">PATCH</span> Toggle User Status</h3>
+            <p><strong>Endpoint:</strong> /api/users/:id/toggle-status</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X PATCH http://localhost:3000/api/users/USER_ID/toggle-status \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <h2>📂 Category Management Routes</h2>
+        <p>Category management endpoints for organizing products.</p>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get Active Categories</h3>
+            <p><strong>Endpoint:</strong> /api/categories/active</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/categories/active</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get All Categories</h3>
+            <p><strong>Endpoint:</strong> /api/categories</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/categories?page=1&limit=10&search=electronics" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get Category by ID</h3>
+            <p><strong>Endpoint:</strong> /api/categories/:id</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/categories/CATEGORY_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Create Category</h3>
+            <p><strong>Endpoint:</strong> /api/categories</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/categories \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Electronics",
+    "description": "Electronic devices and accessories",
+    "isActive": true
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Update Category</h3>
+            <p><strong>Endpoint:</strong> /api/categories/:id</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X PUT http://localhost:3000/api/categories/CATEGORY_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Electronics",
+    "description": "Updated description",
+    "isActive": true
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method delete">DELETE</span> Delete Category</h3>
+            <p><strong>Endpoint:</strong> /api/categories/:id</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X DELETE http://localhost:3000/api/categories/CATEGORY_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method patch">PATCH</span> Toggle Category Status</h3>
+            <p><strong>Endpoint:</strong> /api/categories/:id/toggle-status</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X PATCH http://localhost:3000/api/categories/CATEGORY_ID/toggle-status \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <h2>📦 Product Management Routes</h2>
+        <p>Product management endpoints for managing inventory.</p>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Search Products</h3>
+            <p><strong>Endpoint:</strong> /api/products/search</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/products/search?q=laptop&category=electronics&minPrice=100&maxPrice=2000&page=1&limit=10" \
+  -H "Content-Type: application/json"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get All Products</h3>
+            <p><strong>Endpoint:</strong> /api/products</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/products?page=1&limit=10&category=CATEGORY_ID&minPrice=50&maxPrice=500" \
+  -H "Content-Type: application/json"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get Products by Category</h3>
+            <p><strong>Endpoint:</strong> /api/products/category/:categoryId</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/products/category/CATEGORY_ID?page=1&limit=10" \
+  -H "Content-Type: application/json"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get Product by ID</h3>
+            <p><strong>Endpoint:</strong> /api/products/:id</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/products/PRODUCT_ID \
+  -H "Content-Type: application/json"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Create Product</h3>
+            <p><strong>Endpoint:</strong> /api/products</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/products \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Gaming Laptop",
+    "description": "High-performance gaming laptop",
+    "price": 1299.99,
+    "image": "https://example.com/laptop.jpg",
+    "categoryId": "CATEGORY_ID",
+    "sku": "LAP001",
+    "stock": 50,
+    "weight": 2.5,
+    "dimensions": {
+      "length": 35.5,
+      "width": 25.0,
+      "height": 2.5,
+      "unit": "cm"
+    },
+    "tags": ["gaming", "laptop", "electronics"],
+    "isActive": true
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> Update Product</h3>
+            <p><strong>Endpoint:</strong> /api/products/:id</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X PUT http://localhost:3000/api/products/PRODUCT_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Updated Gaming Laptop",
+    "description": "Updated description",
+    "price": 1199.99,
+    "stock": 45
+  }'</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method delete">DELETE</span> Delete Product</h3>
+            <p><strong>Endpoint:</strong> /api/products/:id</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X DELETE http://localhost:3000/api/products/PRODUCT_ID \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method patch">PATCH</span> Toggle Product Status</h3>
+            <p><strong>Endpoint:</strong> /api/products/:id/toggle-status</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X PATCH http://localhost:3000/api/products/PRODUCT_ID/toggle-status \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <h2>📤 Upload Routes</h2>
+        <p>File upload endpoints for bulk operations.</p>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Get CSV Template</h3>
+            <p><strong>Endpoint:</strong> /api/upload/template</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/upload/template \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  --output product-template.csv</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> Bulk Upload Products</h3>
+            <p><strong>Endpoint:</strong> /api/upload/products</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X POST http://localhost:3000/api/upload/products \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -F "file=@products.csv"</div>
+        </div>
+
+        <h2>📊 Report Routes</h2>
+        <p>Reporting and analytics endpoints.</p>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Dashboard Statistics</h3>
+            <p><strong>Endpoint:</strong> /api/reports/dashboard</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/reports/dashboard \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Products Report</h3>
+            <p><strong>Endpoint:</strong> /api/reports/products</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/reports/products?format=json&category=CATEGORY_ID&startDate=2023-01-01&endDate=2023-12-31" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Categories Report</h3>
+            <p><strong>Endpoint:</strong> /api/reports/categories</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/reports/categories?format=excel" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  --output categories-report.xlsx</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Stock Report</h3>
+            <p><strong>Endpoint:</strong> /api/reports/stock</p>
+            <div class="auth-note">🔒 Requires authentication token</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/reports/stock?lowStock=10&format=csv" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  --output stock-report.csv</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Sales Analysis</h3>
+            <p><strong>Endpoint:</strong> /api/reports/sales</p>
+            <div class="auth-note">🔒 Requires authentication token + Admin role</div>
+            <div class="curl">curl -X GET "http://localhost:3000/api/reports/sales?period=month&year=2023" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</div>
+        </div>
+
+        <h2>🏥 Health Check</h2>
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> Health Check</h3>
+            <p><strong>Endpoint:</strong> /api/health</p>
+            <div class="public-note">📖 Public route - No authentication required</div>
+            <div class="curl">curl -X GET http://localhost:3000/api/health</div>
+        </div>
+
+        <h2>📝 Notes</h2>
+        <ul>
+            <li><strong>Base URL:</strong> All endpoints are relative to <code>http://localhost:3000/api</code></li>
+            <li><strong>Authentication:</strong> Include JWT token in Authorization header as <code>Bearer YOUR_JWT_TOKEN</code></li>
+            <li><strong>Content-Type:</strong> Use <code>application/json</code> for JSON payloads</li>
+            <li><strong>Admin Routes:</strong> Some endpoints require admin role in addition to authentication</li>
+            <li><strong>File Uploads:</strong> Use <code>multipart/form-data</code> for file uploads</li>
+            <li><strong>Query Parameters:</strong> URL encode query parameters when needed</li>
+            <li><strong>Response Format:</strong> All responses follow a consistent JSON format with success/error indicators</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 50px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+            <p><strong>📚 Product Management System API Documentation</strong></p>
+            <p style="color: #6c757d; font-size: 14px;">Generated on: <span id="current-date"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>
